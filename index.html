@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="hu"><head>    <meta charset="UTF-8">    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>NovaraHU - SMP</title>    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">    <style>        * {            box-sizing: border-box;            margin: 0;            padding: 0;            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;            scroll-behavior: smooth;        }
+        body {            color: #ffffff;            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),                         url('https://media.discordapp.net/attachments/1520675521313112238/1520830055163629690/1F602742-E8D4-4D86-9844-F9F71A7B2499.png?ex=6a5c541c&is=6a5b029c&hm=5c2982f1345a07082c1030cb04185bb5fe5a0cdbec1770f4f32275f5dd4f80b9&=&format=webp&quality=lossless&width=881&height=881') no-repeat center center fixed;            background-size: cover;            line-height: 1.6;            overflow-x: hidden;        }
+        #loading-screen {            position: fixed;            top: 0;            left: 0;            width: 100%;            height: 100%;            background-color: #111111;            z-index: 9999;            display: flex;            flex-direction: column;            justify-content: center;            align-items: center;            transition: opacity 0.5s ease-out, visibility 0.5s;        }
+        .mc-title {            font-family: 'Courier New', Courier, monospace;            font-size: 3rem;            font-weight: bold;            color: #e0aaff;            text-shadow: 4px 4px 0px #3a0ca3;            margin-bottom: 30px;            letter-spacing: 2px;            text-transform: uppercase;            text-align: center;        }
+        .mc-loader-container {            width: 300px;            max-width: 80%;            height: 30px;            background-color: #4a4a4a;            border: 4px solid #000000;            padding: 2px;            box-shadow: inset 2px 2px 0px #222;            position: relative;        }
+        .mc-loader-bar {            width: 0%;            height: 100%;            background-color: #7b2cbf;            border-right: 4px solid #9d4edd;            box-shadow: inset 0 0 10px #5a189a;            animation: loadProgress 2.5s cubic-bezier(0.1, 0.4, 0.2, 1) forwards;        }
+        .mc-loading-text {            font-family: 'Courier New', Courier, monospace;            font-size: 1.2rem;            color: #aaaaaa;            margin-top: 15px;            text-shadow: 2px 2px 0px #000;            letter-spacing: 1px;        }
+        @keyframes loadProgress {            0% { width: 0%; }            20% { width: 15%; }            45% { width: 55%; }            70% { width: 78%; }            90% { width: 95%; }            100% { width: 100%; }        }
+        header {            position: fixed;            top: 0;            width: 100%;            background-color: rgba(15, 15, 15, 0.95);            padding: 15px 0;            z-index: 1000;            border-bottom: 2px solid #5a189a;            box-shadow: 0 4px 15px rgba(0,0,0,0.5);        }
+        nav {            max-width: 1200px;            margin: 0 auto;            display: flex;            justify-content: space-between;            align-items: center;            padding: 0 20px;            position: relative;        }
+        .logo {            font-size: 1.5rem;            font-weight: bold;            color: #e0aaff;            text-shadow: 0 0 8px rgba(224, 170, 255, 0.6);        }
+        .menu-toggle {            display: none;            flex-direction: column;            gap: 5px;            cursor: pointer;            background: none;            border: none;            padding: 5px;        }
+        .menu-toggle span {            display: block;            width: 25px;            height: 3px;            background-color: #ffffff;            transition: all 0.3s ease;        }
+        .nav-links {            list-style: none;            display: flex;            gap: 20px;        }
+        .nav-links a {            color: #ffffff;            text-decoration: none;            font-weight: 600;            transition: color 0.3s ease;        }
+        .nav-links a:hover {            color: #c77dff;        }
+        section {            padding: 120px 20px 80px 20px;            max-width: 1100px;            margin: 0 auto;            min-height: 100vh;            display: flex;            flex-direction: column;            justify-content: center;        }
+        #fooldal {            text-align: center;            align-items: center;        }
+        #fooldal h1 {            font-size: 3.5rem;            color: #e0aaff;            margin-bottom: 10px;            text-shadow: 0 0 15px rgba(224, 170, 255, 0.8);        }
+        #fooldal p.tagline {            font-size: 1.5rem;            margin-bottom: 30px;            color: #ddd;        }
+        .verzio {            font-size: 1.2rem;            font-weight: bold;            background-color: #5a189a;            padding: 5px 15px;            border-radius: 20px;            display: inline-block;            margin: 15px 0;            box-shadow: 0 0 10px rgba(90, 24, 154, 0.5);        }
+        .buttons-container {            display: flex;            flex-direction: column;            gap: 20px;            align-items: center;            margin-top: 20px;            width: 100%;            max-width: 320px;        }
+        .btn {            display: inline-block;            padding: 12px 30px;            font-size: 1.1rem;            font-weight: bold;            text-decoration: none;            color: #fff;            border-radius: 8px;            cursor: pointer;            transition: all 0.3s ease;            border: none;            text-align: center;            width: 100%;        }
+        .btn-ip {            background-color: #7b2cbf;            box-shadow: 0 4px 15px rgba(123, 44, 191, 0.4);        }
+        .btn-ip.copied {            background-color: #2a9d8f !important;            box-shadow: 0 4px 15px rgba(42, 157, 143, 0.5) !important;        }
+        .btn:hover {            transform: translateY(-3px);            box-shadow: 0 6px 20px rgba(255,255,255,0.2);        }
+        .social-icons-row {            display: flex;            justify-content: center;            gap: 20px;            width: 100%;            margin-top: 5px;        }
+        .social-container {            display: flex;            flex-direction: column;            align-items: center;            gap: 5px;        }
+        .social-icon-btn {            display: flex;            align-items: center;            justify-content: center;            width: 55px;            height: 55px;            border-radius: 50%;            color: #ffffff;            font-size: 1.6rem;            text-decoration: none;            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);        }
+        .icon-discord { background-color: #5865F2; }        .icon-facebook { background-color: #1877F2; }        .icon-tiktok { background-color: #010101; border: 1px solid #25F4EE; }
+        .social-icon-btn:hover {            transform: translateY(-5px) scale(1.08);            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);            filter: brightness(1.15);        }
+        .dc-count-text {            font-size: 0.8rem;            font-weight: bold;            color: #5865F2;            background: rgba(255, 255, 255, 0.1);            padding: 2px 8px;            border-radius: 10px;            text-shadow: 0px 0px 5px rgba(88, 101, 242, 0.5);        }
+        .live-status-panel {            background-color: rgba(20, 20, 20, 0.9);            border: 1px solid #5a189a;            border-radius: 12px;            padding: 15px;            margin-top: 25px;            width: 100%;            display: flex;            flex-direction: column;            gap: 10px;            box-shadow: 0 8px 24px rgba(0,0,0,0.5);        }
+        .status-row {            display: flex;            justify-content: space-between;            align-items: center;            font-weight: 600;            font-size: 1rem;        }
+        .status-label {            color: #ccc;        }
+        .status-value {            display: flex;            align-items: center;            gap: 8px;        }
+        .status-dot {            width: 10px;            height: 10px;            border-radius: 50%;            display: inline-block;        }
+        .status-online {            color: #2a9d8f;        }        .status-online .status-dot {            background-color: #2a9d8f;            box-shadow: 0 0 8px #2a9d8f;        }
+        .status-offline {            color: #e63946;        }        .status-offline .status-dot {            background-color: #e63946;            box-shadow: 0 0 8px #e63946;        }
+        .status-loading {            color: #aaa;        }
+        .player-count-badge {            background-color: #5a189a;            padding: 2px 10px;            border-radius: 20px;            font-size: 0.95rem;            font-weight: bold;        }
+        .rules-container {            display: grid;            grid-template-columns: 1fr 1fr;            gap: 30px;            margin-top: 20px;        }
+        .rules-box {            background-color: rgba(20, 20, 20, 0.85);            border: 1px solid #5a189a;            border-radius: 12px;            padding: 25px;            box-shadow: 0 8px 24px rgba(0,0,0,0.6);        }
+        .rules-box h3 {            color: #c77dff;            border-bottom: 2px solid #5a189a;            padding-bottom: 10px;            margin-bottom: 15px;            font-size: 1.4rem;        }
+        .rules-box ul {            list-style: none;        }
+        .rules-box li {            margin-bottom: 12px;            position: relative;            padding-left: 20px;        }
+        .rules-box li::before {            content: "•";            color: #9d4edd;            font-weight: bold;            font-size: 1.2rem;            position: absolute;            left: 0;            top: -2px;        }
+        .card-section {            text-align: center;        }
+        .section-image {            max-width: 100%;            height: auto;            border-radius: 12px;            border: 2px solid #5a189a;            box-shadow: 0 10px 30px rgba(0,0,0,0.7);            margin-bottom: 30px;        }
+        .content-box {            background-color: rgba(20, 20, 20, 0.85);            border-radius: 12px;            border: 1px solid #5a189a;            padding: 30px;            text-align: left;            max-width: 800px;            margin: 0 auto;        }
+        .content-box h2 {            color: #e0aaff;            margin-bottom: 20px;            text-align: center;            border-bottom: 2px solid #5a189a;            padding-bottom: 10px;        }
+        .item {            margin-bottom: 25px;            padding-bottom: 15px;            border-bottom: 1px solid rgba(255, 255, 255, 0.1);        }
+        .item:last-child {            border-bottom: none;            margin-bottom: 0;            padding-bottom: 0;        }
+        .item h4 {            color: #c77dff;            font-size: 1.2rem;            margin-bottom: 5px;        }
+        .info-grid {            display: grid;            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));            gap: 20px;            margin-top: 30px;        }
+        .info-card {            background-color: rgba(20, 20, 20, 0.85);            border: 1px solid #5a189a;            border-radius: 12px;            padding: 25px;            text-align: center;            transition: transform 0.3s, opacity 0.6s ease-out, filter 0.6s ease-out;        }
+        .info-card:hover {            transform: translateY(-5px);        }
+        .gallery-grid {            display: grid;            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));            gap: 30px;            width: 100%;            max-width: 1100px;            margin: 0 auto;        }
+        .gallery-block {            display: flex;            flex-direction: column;            align-items: center;            gap: 12px;        }
+        .gallery-item {            position: relative;            background-color: rgba(20, 20, 20, 0.85);            border: 2px solid #5a189a;            border-radius: 12px;            overflow: hidden;            width: 100%;            aspect-ratio: 16 / 10;            cursor: pointer;            box-shadow: 0 8px 24px rgba(0,0,0,0.5);            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),                         box-shadow 0.4s ease,                         border-color 0.4s ease,                        opacity 0.8s ease-out, filter 0.8s ease-out;        }
+        .gallery-item:hover {            transform: translateY(-8px) scale(1.02);            border-color: #c77dff;            box-shadow: 0 12px 30px rgba(199, 125, 255, 0.4);        }
+        .gallery-item img {            width: 100%;            height: 100%;            object-fit: cover;            transition: transform 0.4s ease;        }
+        .gallery-item:hover img {            transform: scale(1.05);        }
+        .gallery-label {            font-size: 1.2rem;            font-weight: bold;            color: #e0aaff;            text-shadow: 0 0 8px rgba(224, 170, 255, 0.5);        }
+        .gallery-btn {            background-color: #5a189a;            color: white;            border: 1px solid #7b2cbf;            padding: 6px 16px;            border-radius: 6px;            font-weight: 600;            cursor: pointer;            transition: all 0.3s ease;        }
+        .gallery-btn:hover {            background-color: #7b2cbf;            transform: translateY(-2px);        }
+        /* ------------------ MODAL (FELUGRÓ ABLAK) STÍLUSOK ------------------ */        .modal {            display: none;            position: fixed;            z-index: 2000;            left: 0;            top: 0;            width: 100%;            height: 100%;            background-color: rgba(0, 0, 0, 0.85);            align-items: center;            justify-content: center;            opacity: 0;            transition: opacity 0.3s ease;        }
+        .modal.show {            display: flex;            opacity: 1;        }
+        .modal-content {            background-color: rgba(20, 20, 20, 0.95);            border: 2px solid #5a189a;            border-radius: 16px;            padding: 15px;            max-width: 90%;            max-height: 85%;            box-shadow: 0 10px 40px rgba(90, 24, 154, 0.4);            position: relative;            transform: scale(0.8);            transition: transform 0.3s ease;        }
+        .modal.show .modal-content {            transform: scale(1);        }
+        .modal-content img {            max-width: 100%;            max-height: 70vh;            border-radius: 8px;            object-fit: contain;            display: block;        }
+        .close-modal {            position: absolute;            top: -40px;            right: 0;            color: #fff;            font-size: 2rem;            font-weight: bold;            cursor: pointer;            transition: color 0.3s ease;        }
+        .close-modal:hover {            color: #c77dff;        }
+        .video-container {            max-width: 340px;            width: 100%;            margin: 0 auto;            background-color: rgba(20, 20, 20, 0.85);            border: 2px solid #5a189a;            border-radius: 16px;            padding: 10px;            box-shadow: 0 10px 30px rgba(0,0,0,0.7);            overflow: hidden;        }
+        .video-container iframe {            width: 100%;            height: 580px;            border: none;            border-radius: 12px;        }
+        .team-container {            background-color: rgba(20, 20, 20, 0.85);            border: 1px solid #5a189a;            border-radius: 12px;            padding: 30px;            max-width: 700px;            margin: 0 auto;            box-shadow: 0 8px 24px rgba(0,0,0,0.6);        }
+        .team-title {            text-align: center;            font-size: 1.8rem;            color: #e0aaff;            margin-bottom: 5px;            text-shadow: 0 0 10px rgba(224, 170, 255, 0.5);        }
+        .team-subtitle {            text-align: center;            color: #ccc;            font-size: 1rem;            margin-bottom: 10px;        }
+        .team-desc {            text-align: center;            font-style: italic;            color: #aaa;            margin-bottom: 30px;            font-size: 0.95rem;        }
+        .team-rank-section {            border-top: 1px solid rgba(157, 78, 221, 0.3);            padding: 15px 0;            text-align: center;        }
+        .team-rank-title {            color: #c77dff;            font-size: 1.1rem;            letter-spacing: 2px;            font-weight: bold;            margin-bottom: 8px;        }
+        .team-names {            font-size: 1.2rem;            font-weight: bold;            color: #ffffff;        }
+        .no-staff {            color: #666;            font-style: italic;        }
+        .additional-ranks {            margin-top: 25px;            border-top: 2px dashed #5a189a;            padding-top: 20px;            text-align: center;        }
+        .additional-ranks h4 {            color: #e0aaff;            margin-bottom: 8px;        }
+        .additional-ranks p {            font-size: 1.1rem;            color: #c77dff;            font-weight: bold;        }
+        footer {            background-color: rgba(10, 10, 10, 0.95);            text-align: center;            padding: 30px;            border-top: 2px solid #5a189a;            font-size: 0.9rem;            color: #aaa;        }
+        .reveal {            opacity: 0;            transform: translateY(50px);            filter: blur(5px);            transition: all 0.8s cubic-bezier(0.15, 0.85, 0.45, 1);        }
+        .reveal.active {            opacity: 1;            transform: translateY(0);            filter: blur(0);        }
+        @media (max-width: 768px) {            #fooldal h1 { font-size: 2.5rem; }            #fooldal p.tagline { font-size: 1.2rem; }            .rules-container { grid-template-columns: 1fr; }            .menu-toggle { display: flex; }            .nav-links {                display: none;                flex-direction: column;                position: absolute;                top: 100%;                left: 0;                width: 100%;                background-color: rgba(15, 15, 15, 0.98);                border-bottom: 2px solid #5a189a;                padding: 20px;                gap: 15px;                box-shadow: 0 10px 15px rgba(0,0,0,0.5);                text-align: center;            }            .nav-links.active { display: flex; }            .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }            .menu-toggle.active span:nth-child(2) { opacity: 0; }            .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }        }    </style></head><body>
+    <div id="loading-screen">        <div class="mc-title">NovaraHU - SMP</div>        <div class="mc-loader-container">            <div class="mc-loader-bar" id="loader-bar"></div>        </div>        <div class="mc-loading-text">Betöltés...</div>    </div>
+    <header>        <nav>            <div class="logo">NovaraHU - SMP</div>            <button class="menu-toggle" id="mobile-menu" aria-label="Menü megnyitása">                <span></span>                <span></span>                <span></span>            </button>            <ul class="nav-links" id="nav-list">                <li><a href="#fooldal">Főoldal</a></li>                <li><a href="#szabalyzat">Szabályzat</a></li>                <li><a href="#rangok">Rangok</a></li>                <li><a href="#kitek">Kitek</a></li>                <li><a href="#galeria">Galéria</a></li>                <li><a href="#videok">Videók</a></li>                <li><a href="#csapat">Csapat</a></li>                <li><a href="#miert-mi">Miért mi?</a></li>            </ul>        </nav>    </header>
+    <section id="fooldal">        <h1>NovaraHU - SMP</h1>        <p class="tagline">Építs. Kereskedj. Alakítsd a világot.</p>                <div>            <span class="verzio">Verzió: 1.21.11</span>        </div>
+        <div class="buttons-container">            <button class="btn btn-ip" id="ip-button" onclick="copyIP()">IP</button>                        <div class="social-icons-row">                <div class="social-container">                    <a href="https://discord.gg/qdM5UuGce8" target="_blank" class="social-icon-btn icon-discord" title="Discord">                        <i class="fab fa-discord"></i>                    </a>                                    </div>
+                <div class="social-container">                    <a href="https://www.facebook.com/profile.php?id=61591912744462" target="_blank" class="social-icon-btn icon-facebook" title="Facebook">                        <i class="fab fa-facebook-f"></i>                    </a>                </div>
+                <div class="social-container">                    <a href="https://www.tiktok.com/@novara_hu?_r=1&_t=ZG-988C17GTiCH" target="_blank" class="social-icon-btn icon-tiktok" title="TikTok">                        <i class="fab fa-tiktok"></i>                    </a>                </div>            </div>
+            </div></section>
+    <section id="szabalyzat">        <div class="rules-container">            <div class="rules-box reveal">                <h3>Discord Szabályzat</h3>                <ul>                    <li>Tarts mindenkit tiszteletben.</li>                    <li>A zaklatás vagy bántalmazás Tiltott.</li>                    <li>A felnőtt, helytelen tartalmak megosztása Tiltott.</li>                    <li>Használd a céljuknak megfelelően a csatornákat.</li>                    <li>Ne spamelj vagy floodolj.</li>                    <li>Mások és saját Discord és Minecraft szerverének, vagy szolgáltatásának promótálása Tiltott.</li>                    <li>Ne ossz meg személyes, vagy mások magánéletét felledő információkat.</li>                    <li>Ne veszekedj, vagy zavarj másokat.</li>                    <li>A kritika engedett, de csak addig, míg az építő jelleggel rendelkezik.</li>                    <li>Tartsad be a Discord szabályzatát.</li>                    <li>Kövesd az Alapítók és Staffok utasításait.</li>                    <li>A szabálysértés észlelése esetén kérjük tégy jelentést a Staffok felé.</li>                </ul>            </div>
+            <div class="rules-box reveal">                <h3>NovaraHu Minecraft szabályai</h3>                <ul>                    <li>Légy tisztelettudó a Staff tagokkal és a játékosokkal szemben❗️</li>                    <li>Tilos egymás építményeit rombolni. Ha valaki észlel ilyet köteles jelezni a Staff tagok felé.</li>                    <li>⛔️ Tilos a lopás és a kéregetés, addolgatás.</li>                    <li>Mindenkinek egyszerre 2 fiókja lehet. Utalni lehet egymásnak, ha nem folytonosan történik.</li>                    <li>Tilos az Adminokat, Helpereket és a Tulajt zaklatni értelmetlen kérésekkel.</li>                    <li>Tilos a szervert szidni akár játékon belül vagy kívül.</li>                    <li>⛔️ Tilos hirdetni vagy összehasonlítani a szervert más Minecraft szerverekkel.</li>                    <li>⛔️ Tilos a Staff tagokat kérdőre vonni illetve tiszteletlenül beszélni velük!!!</li>                    <li><strong>A TULAJT SZIGORÚAN TILOS DM-BEN ZAKLATNI!!!</strong></li>                    <li style="color: #ff4d4d; font-weight: bold; list-style: none; margin-top: 15px;">A szabályzat változásának jogát a Staff tagok fenntartják!!</li>                    <li style="color: #ff4d4d; font-style: italic;">❗️ Aki szabályt sért és/vagy nem viselkedik megfelelően az börtönbe kerül a játékon belül illetve BAN jár érte. A BAN típusok eltérhetnek a szabályszegés súlyosságától függően. ❗️</li>                </ul>            </div>        </div>    </section>
+    <section id="rangok" class="card-section">        <div class="reveal">            <img class="section-image" src="https://media.discordapp.net/attachments/1520870113190875136/1526651424564314182/content.png?ex=6a5c69af&is=6a5b182f&hm=4994aa5fe4659d4d080e0043c95c737a3175ea5d0e2f380587a0d85b89b5f05b&=&format=webp&quality=lossless&width=1872&height=624" alt="Rangok">        </div>                <div class="content-box reveal">            <h2>👑 Rangok</h2>                        <div class="item">                <h4>⚔ Triton Rang</h4>                <p>Megvásárlás után letudod hívni a Triton Kitet.</p>            </div>
+            <div class="item">                <h4>🔥 Főnix Rang</h4>                <p>Megvásárlás után letudod hívni a Triton - Főnix Kitet.</p>            </div>
+            <div class="item">                <h4>💎 Elit Rang</h4>                <p>Megvásárlás után letudod hívni a Triton - Főnix - Elit Kitet.</p>            </div>
+            <p style="margin-top: 25px; text-align: center; font-style: italic; color: #c77dff;">                A rangokat játékon belül lehet megvásárolni a Rangok NPC-nél, amit a Spawn területén találsz meg.            </p>        </div>    </section>
+    <section id="kitek" class="card-section">        <div class="reveal">            <img class="section-image" src="https://media.discordapp.net/attachments/1520870113190875136/1526587052764696747/content.png?ex=6a5c2dbb&is=6a5adc3b&hm=c95d4e580e460c93146fe0427992fcc212a790a82768dbf9c4e9e14caf6dc89f&=&format=webp&quality=lossless" alt="Kitek">        </div>                <div class="content-box reveal">            <h2>🎁 Kitek</h2>                        <div class="item">                <h4>🐺 Harcos Kit</h4>                <p><strong>[ Ingyenes ]</strong></p>            </div>
+            <div class="item">                <h4>🏆 Vitathatatlan Kit</h4>                <p><strong>Ára:</strong> 20k dollár</p>            </div>
+            <div class="item">                <h4>⚔ Triton Kit</h4>                <p>A Triton Rang megvásárlása után használható.</p>            </div>
+            <div class="item">                <h4>🔥 Főnix Kit</h4>                <p>A Főnix Rang megvásárlása után használható.</p>            </div>
+            <div class="item">                <h4>💎 Elit Kit</h4>                <p>Az Elit Rang megvásárlása után használható.</p>            </div>        </div>    </section>
+    <section id="galeria" class="card-section">        <h2 style="text-align: center; color: #e0aaff; margin-bottom: 30px; font-size: 2.5rem;">📸 Galéria</h2>                <div class="gallery-grid">            <div class="gallery-block reveal">                <div class="gallery-item" onclick="openModal('https://media.discordapp.net/attachments/1385570929647812661/1527957440551846018/image.png?ex=6a5c8cc1&is=6a5b3b41&hm=70f21e6e8e7dabef221d3c34defb27dd0113aa9bcf69c130bebde9f275aa7c5c&=&format=webp&quality=lossless&width=550&height=346')">                    <img src="https://media.discordapp.net/attachments/1385570929647812661/1527957440551846018/image.png?ex=6a5c8cc1&is=6a5b3b41&hm=70f21e6e8e7dabef221d3c34defb27dd0113aa9bcf69c130bebde9f275aa7c5c&=&format=webp&quality=lossless&width=550&height=346" alt="Szerver kép 1">                </div>                <span class="gallery-label">Kitek</span>            </div>                        <div class="gallery-block reveal">                <div class="gallery-item" onclick="openModal('https://media.discordapp.net/attachments/1385570929647812661/1527957924062953596/image.png?ex=6a5c8d35&is=6a5b3bb5&hm=5603d8ce74ec1f59fe346ad9b5ca0f763cfc1e7abc152a7006596808bbeabeb5&=&format=webp&quality=lossless')">                    <img src="https://media.discordapp.net/attachments/1385570929647812661/1527957924062953596/image.png?ex=6a5c8d35&is=6a5b3bb5&hm=5603d8ce74ec1f59fe346ad9b5ca0f763cfc1e7abc152a7006596808bbeabeb5&=&format=webp&quality=lossless" alt="Szerver kép 2">                </div>                <button class="gallery-btn" onclick="openModal('https://media.discordapp.net/attachments/1385570929647812661/1527958284013797376/image.png?ex=6a5c8d8b&is=6a5b3c0b&hm=c450f2400abca2fd158751a7af50b33a5687724d24937b49814eaea4b0aa0614&=&format=webp&quality=lossless')">További képek</button>            </div>                        <div class="gallery-block reveal">                <div class="gallery-item" onclick="openModal('https://media.discordapp.net/attachments/1385570929647812661/1527958913859981402/image.png?ex=6a5c8e21&is=6a5b3ca1&hm=f6fba5a1e68de3f05ae746f453ed4b86ce257eb074da75cf20093b62707b84ff&=&format=webp&quality=lossless')">                    <img src="https://media.discordapp.net/attachments/1385570929647812661/1527958913859981402/image.png?ex=6a5c8e21&is=6a5b3ca1&hm=f6fba5a1e68de3f05ae746f453ed4b86ce257eb074da75cf20093b62707b84ff&=&format=webp&quality=lossless" alt="Spawn">                </div>                <span class="gallery-label">Spawn</span>            </div>        </div>    </section>
+    <div id="imageModal" class="modal" onclick="closeModal(event)">        <div class="modal-content">            <span class="close-modal" onclick="closeModalForce()">&times;</span>            <img id="modalImg" src="" alt="Nagyított kép">        </div>    </div>
+    <section id="videok" class="card-section">        <h2 style="text-align: center; color: #e0aaff; margin-bottom: 30px; font-size: 2.5rem;">🎬 Videók</h2>                <div class="video-container reveal">            <iframe src="https://www.tiktok.com/player/v1/7657759762636983574?rel=0&autoplay=0" allow="fullscreen" allowfullscreen></iframe>        </div>    </section>
+    <section id="csapat">        <div class="team-container reveal">            <h2 class="team-title">👑 NovaraHU - SMP</h2>            <h3 class="team-subtitle">💙 Ismerd meg a NovaraHU csapatát!</h3>            <p class="team-desc">⚡ Ők gondoskodnak a szerver biztonságáról, rendjéről és arról, hogy minden játékos a lehető legjobb élményt kapja.</p>                        <h3 style="text-align: center; color: #e0aaff; margin-bottom: 20px; font-size: 1.3rem;">👑 NOVARAHU STAFF TEAM 👑</h3>
+            <div class="team-rank-section">                <div class="team-rank-title">🔥 TULAJDONOSOK</div>                <div class="team-names">JankeC4<br>swilliam7</div>            </div>
+            <div class="team-rank-section">                <div class="team-rank-title">💻 DEVELOPEREK</div>                <div class="team-names">Navyo<br>Stabis99</div>            </div>
+            <div class="team-rank-section">                <div class="team-rank-title">📋 MANAGER</div>                <div class="team-names">Nina</div>            </div>
+            <div class="team-rank-section">                <div class="team-rank-title">🛡️ ADMIN</div>                <div class="team-names">Adri0212h</div>            </div>
+            <div class="team-rank-section">                <div class="team-rank-title">🔨 MODERÁTOROK</div>                <div class="team-names no-staff">-</div>            </div>
+            <div class="team-rank-section">                <div class="team-rank-title">🆘 HELPEREK</div>                <div class="team-names no-staff">-</div>            </div>
+            <div class="additional-ranks">                <h4>⭐ További RANGOK ⭐</h4>                <p>Játékos - Streamer - Triton - Főnix - Elit</p>                <p style="font-size: 0.9rem; font-weight: normal; color: #aaa; margin-top: 15px; font-style: italic;">                    Kövesd a szerverünket, hogy ne maradj le a legújabb hírekről és frissítésekről!                </p>            </div>        </div>    </section>
+    <section id="miert-mi">
+        <h2 style="text-align: center; color: #e0aaff; margin-bottom: 30px; font-size: 2.5rem;">✨ Miért mi?</h2>
+        <div class="info-grid">
+            <div class="info-card reveal">
+                <i class="fas fa-server" style="font-size: 2.5rem; color: #c77dff; margin-bottom: 15px;"></i>
+                <h3>Stabilitás</h3>
+                <p>Szerverünk optimalizált környezetben fut, így minimális laggal és maximális rendelkezésre állással játszhatsz.</p>
+            </div>
+            <div class="info-card reveal">
+                <i class="fas fa-briefcase" style="font-size: 2.5rem; color: #c77dff; margin-bottom: 15px;"></i>
+                <h3>Munkarendszer (<code style="color: #e0aaff;">/jobs</code>)</h3>
+                <p>Válassz szakmát és keress pénzt játék közben! Elérhető munkák: <strong>Favágás, Bányászás, Horgászás, Vadászás, Farmerkedés</strong>.</p>
+            </div>
+            <div class="info-card reveal">
+                <i class="fas fa-shield-alt" style="font-size: 2.5rem; color: #c77dff; margin-bottom: 15px;"></i>
+                <h3>Grief Védelem</h3>
+                <p>Az építményeid és értékeid biztonságban vannak. Fejlett védelmi rendszereink meggátolják a rongálást és lopást.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 NovaraHU - SMP. Minden jog fenntartva.</p>
+        <p style="font-size: 0.8rem; margin-top: 5px; color: #666;">A weboldal nem áll kapcsolatban a Mojang Synergies AB-vel.</p>
+    </footer>
+
+    <script>
+        // Betöltő képernyő kezelése
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loading-screen');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 2500);
+        });
+
+        // Mobil menü kapcsoló
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        mobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            navList.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                navList.classList.remove('active');
+            });
+        });
+
+        // IP cím másolása vágólapra
+        function copyIP() {
+            const ipAddress = "play.novarahump.hu";
+            navigator.clipboard.writeText(ipAddress).then(() => {
+                const btn = document.getElementById('ip-button');
+                const originalText = btn.innerText;
+                btn.innerText = "Sikeresen másolva!";
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Nem sikerült a másolás: ', err);
+            });
+        }
+
+        // Görgetésre megjelenő elemek
+        function revealElements() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealElements);
+        window.addEventListener('load', revealElements);
+
+        // Modális ablak (Galéria) dinamikus képbetöltéssel
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+
+        function openModal(imgSrc) {
+            modalImg.src = imgSrc;
+            modal.classList.add('show');
+        }
+
+        function closeModalForce() {
+            modal.classList.remove('show');
+        }
+
+        function closeModal(event) {
+            if (event.target === modal) {
+                modal.classList.remove('show');
+            }
+        }
+
+// Egér műveletek tiltása
+document.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+});
+
+document.addEventListener("mousedown", function(e) {
+    if (e.button === 0) {
+        e.preventDefault();
+    }
+});
+
+
+    </script>
+</body>
+</html>
